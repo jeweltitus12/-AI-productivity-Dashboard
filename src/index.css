@@ -1,9 +1,27 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900 antialiased dark:bg-slate-950 dark:text-gray-50;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    @apply bg-slate-50 text-slate-900 antialiased dark:bg-[#0B0F19] dark:text-slate-50 font-sans;
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 dark:bg-[#111827]/70 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)];
+  }
+  .card-hover {
+    @apply transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-indigo-500/10 hover:border-blue-500/30 dark:hover:border-indigo-400/30;
+  }
+  .btnHover {
+    @apply active:scale-95 transition-all duration-200 hover:shadow-lg hover:shadow-blue-500/20;
   }
 }

@@ -4,8 +4,13 @@ import SearchBar from '../../components/ui/SearchBar';
 import { Plus, Trash2, Edit2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const initialNotes = [
+    { id: '1', title: 'Product Roadmap', content: 'Focusing on AI integrations and workflow automations.\n\n1. Dashboard redesign\n2. Real-time sync engine', createdAt: Date.now(), updatedAt: Date.now() },
+    { id: '2', title: 'Team Sync Notes', content: 'Discussed timeline for new features.\nAlex is unblocked on backend APIs.\nFollow up next week on rate limiting.', createdAt: Date.now(), updatedAt: Date.now() }
+];
+
 export default function NotesView() {
-    const [notes, setNotes] = useLocalStorage('ai-workspace-notes', []);
+    const [notes, setNotes] = useLocalStorage('ai-workspace-notes', initialNotes);
     const [searchQuery, setSearchQuery] = useState('');
     const [isEditing, setIsEditing] = useState(false);
     const [currentNote, setCurrentNote] = useState({ id: '', title: '', content: '' });

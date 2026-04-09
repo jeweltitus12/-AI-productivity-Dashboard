@@ -5,8 +5,15 @@ import { Plus, Check, Trash2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../utils/cn';
 
+const initialTasks = [
+    { id: '1', title: 'Review PR for the AI dashboard', completed: true, createdAt: Date.now() },
+    { id: '2', title: 'Schedule sync with the design team', completed: false, createdAt: Date.now() },
+    { id: '3', title: 'Finalize quarterly performance metrics', completed: false, createdAt: Date.now() },
+    { id: '4', title: 'Update documentation for new authentication flow', completed: false, createdAt: Date.now() }
+];
+
 export default function TasksView() {
-    const [tasks, setTasks] = useLocalStorage('ai-workspace-tasks', []);
+    const [tasks, setTasks] = useLocalStorage('ai-workspace-tasks', initialTasks);
     const [searchQuery, setSearchQuery] = useState('');
     const [filter, setFilter] = useState('all'); // all, active, completed
     const [newTaskTitle, setNewTaskTitle] = useState('');

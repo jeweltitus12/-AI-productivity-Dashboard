@@ -1,9 +1,10 @@
-import { LayoutDashboard, StickyNote, CheckSquare, BarChart2, Settings, X, Moon, Sun } from 'lucide-react';
+import { LayoutDashboard, StickyNote, CheckSquare, BarChart2, Settings, X, Moon, Sun, BrainCircuit } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { useTheme } from '../../context/ThemeContext';
 
 const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'assistant', label: 'Assistant', icon: BrainCircuit },
     { id: 'notes', label: 'Notes', icon: StickyNote },
     { id: 'tasks', label: 'Tasks', icon: CheckSquare },
     { id: 'analytics', label: 'Analytics', icon: BarChart2 },
@@ -25,7 +26,7 @@ export default function Sidebar({ activeTab, setActiveTab, isOpen, setIsOpen }) 
 
             {/* Sidebar */}
             <aside className={cn(
-                "fixed inset-y-0 left-0 z-50 w-64 bg-white dark:bg-slate-900 border-r border-gray-200 dark:border-slate-800 transition-transform duration-300 ease-in-out flex flex-col",
+                "fixed inset-y-0 left-0 z-50 w-64 glass border-r border-white/20 dark:border-white/10 transition-transform duration-300 ease-in-out flex flex-col",
                 "lg:translate-x-0 lg:static lg:w-64",
                 isOpen ? "translate-x-0" : "-translate-x-full"
             )}>
